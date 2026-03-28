@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Ensure public/ is the root for requests
+RewriteRule ^$ public/index.php [L]
+
+# For any other path, if it's not a real file/dir
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Pass it as 'url' parameter to public/index.php
+RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
